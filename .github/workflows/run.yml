@@ -1,0 +1,26 @@
+name: Run
+
+on:
+  workflow_call:
+  push:
+    branches: [main]
+    tags-ignore:
+      - "**"
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+
+      - name: Setup Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          toolchain: stable
+
+      - name: Setup Rust cache
+        uses: Swatinem/rust-cache@v2
+
+      - name: Cargo Run
+        run: cargo run
